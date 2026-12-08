@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load ru %}
+{% block title %}Прогресс{% endblock %}
+{% block content %}
+<h1>Ваш прогресс</h1>
+<p class="lede">{{ progress.attempts|ru_attempts }}, {{ progress.accuracy }}% верных. Закрытым считается вопрос, на который вы хотя бы раз ответили правильно.</p>
+<p class="badge">{% if progress.from_cache %}карточка из Valkey{% else %}карточка собрана из PostgreSQL{% endif %}</p>
+<section class="grid">
+  {% for topic in progress.topics %}
+    <article class="card">
+      <h2>{{ topic.title }}</h2>
+      <div class="bar"><span style="width: {% widthratio topic.solved topic.question_count 100 %}%"></span></div>
+      <p class="meta">{{ topic.solved }} из {{ topic.question_count }}</p>
+      <a class="btn" href="{% url 'practice' topic.slug %}">Продолжить</a>
+    </article>
+  {% endfor %}
+</section>
+<section class="card" style="margin-top: 1rem;">
+  <h2>Последние ответы</h2>
+  {% if progress.recent %}
+    <ol class="questions">
+      {% for item in progress.recent %}
+        <li>{% if item.is_correct %}верно{% else %}ошибка{% endif %} · {{ item.topic }} · {{ item.prompt }}</li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p>Пока пусто. Откройте любую тему и ответьте на вопрос.</p>
+  {% endif %}
+</section>
+{% endblock %}

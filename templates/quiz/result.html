@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Разбор{% endblock %}
+{% block content %}
+<p class="meta">{{ topic.title }}</p>
+<p class="verdict {% if attempt.is_correct %}good{% else %}bad{% endif %}">
+  {% if attempt.is_correct %}Верно{% else %}Мимо{% endif %}
+</p>
+<h1>{{ attempt.question.prompt }}</h1>
+<p>Ваш ответ: {{ attempt.choice.text }}</p>
+{% if not attempt.is_correct %}
+  <p>Нужный вариант: {{ correct.text }}</p>
+{% endif %}
+<div class="note">{{ attempt.question.explanation }}</div>
+<div class="stack">
+  <a class="btn" href="{% url 'practice' topic.slug %}">Следующий вопрос</a>
+  <a class="ghost btn" href="{% url 'progress' %}">К прогрессу</a>
+</div>
+{% endblock %}

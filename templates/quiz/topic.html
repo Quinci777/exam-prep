@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.title }}{% endblock %}
+{% block content %}
+<p class="meta">{% if from_cache %}список вопросов из Valkey{% else %}список вопросов из PostgreSQL{% endif %}</p>
+<h1>{{ topic.title }}</h1>
+<p class="lede">{{ topic.summary }}</p>
+<div class="card">
+  <ol class="questions">
+    {% for question in topic.questions %}
+      <li>{{ question.prompt }}</li>
+    {% endfor %}
+  </ol>
+  <a class="btn" href="{% url 'practice' topic.slug %}">Решать эту тему</a>
+</div>
+{% endblock %}

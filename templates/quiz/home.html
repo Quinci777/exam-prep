@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Темы{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Короткие вопросы, по которым обычно проходятся на экзамене</h1>
+    <p class="lede">Четыре темы: модель, SQL, транзакции и нормальные формы. Ответ сразу разбирается. Список тем и общая статистика лежат в Valkey минуту.</p>
+  </div>
+  <aside class="stats">
+    <div><strong>{{ stats.questions }}</strong><span>вопросов в банке</span></div>
+    <div><strong>{{ stats.topics }}</strong><span>темы</span></div>
+    <div><strong>{{ stats.attempts }}</strong><span>попыток всех студентов</span></div>
+    <div><strong>{{ stats.accuracy }}%</strong><span>доля верных</span></div>
+    <div class="badge">{% if stats.from_cache %}статистика из Valkey{% else %}статистика посчитана из PostgreSQL{% endif %}</div>
+  </aside>
+</section>
+<section class="grid">
+  {% for topic in topics %}
+    <article class="card">
+      <p class="meta">{{ topic.question_count }} вопроса</p>
+      <h2>{{ topic.title }}</h2>
+      <p>{{ topic.summary }}</p>
+      <div class="stack">
+        <a class="btn" href="{% url 'topic' topic.slug %}">Открыть</a>
+        <a class="ghost btn" href="{% url 'practice' topic.slug %}">Решать</a>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

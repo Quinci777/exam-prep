@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+<p class="lede">Демо-студент: <strong>student</strong> / <strong>student</strong>. Админка: <strong>admin</strong> / <strong>admin</strong>.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Войти</button>
+</form>
+{% endblock %}

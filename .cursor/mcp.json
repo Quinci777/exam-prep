@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "exam-bank": {
+      "command": "py",
+      "args": ["-3", "mcp_server/server.py"]
+    }
+  }
+}

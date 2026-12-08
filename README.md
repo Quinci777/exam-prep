@@ -37,8 +37,6 @@ docker compose down
 - Студент: `student` / `student`
 - Админка: <http://localhost:8000/admin/> — `admin` / `admin`
 
-Пароли только для локального отчёта.
-
 ## MCP и skill
 
 Сервер банка читает `bank/questions.json` и не требует запущенного Docker.
